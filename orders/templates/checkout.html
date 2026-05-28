@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gray-100 font-sans">
+
+    <!-- Navbar -->
+
+    <nav class="bg-gray-900 text-white px-10 py-4 flex justify-between items-center">
+
+        <h1 class="text-2xl font-bold">
+            ShopEasy 🛒
+        </h1>
+
+        <div class="flex gap-6">
+
+            <a href="{% url 'home' %}">
+                Home
+            </a>
+
+            <a href="{% url 'product_view' %}">
+                Products
+            </a>
+
+            <a href="{% url 'cart_view' %}">
+                Cart
+            </a>
+
+        </div>
+
+    </nav>
+
+    <!-- Main -->
+
+    <div class="max-w-6xl mx-auto py-10 px-5 grid md:grid-cols-2 gap-8">
+
+        <!-- Left Side -->
+
+        <div class="space-y-6">
+
+            <!-- Address -->
+
+            <div class="bg-white p-6 rounded-2xl shadow">
+
+                <h2 class="text-2xl font-bold mb-5">
+                    Delivery Address 📍
+                </h2>
+
+                <div class="space-y-2 text-gray-700">
+
+                    <p>
+                        <strong>Name:</strong> {{ user.name }}
+                    </p>
+
+                    <p>
+                        <strong>Phone:</strong> {{ user.phone }}
+                    </p>
+
+                    <p>
+                        <strong>Address:</strong> {{ user.address }}
+                    </p>
+
+                    <p>
+                        <strong>City:</strong> {{ user.city }}
+                    </p>
+
+                    <p>
+                        <strong>State:</strong> {{ user.state }}
+                    </p>
+
+                    <p>
+                        <strong>Pincode:</strong> {{ user.pincode }}
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Payment -->
+
+            <div class="bg-white p-6 rounded-2xl shadow">
+
+                <h2 class="text-2xl font-bold mb-5">
+                    Payment Method 💳
+                </h2>
+
+                <button
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl font-bold text-lg"
+                >
+                    Razorpay Coming Soon 🚀
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Right Side -->
+
+        <div class="bg-white p-6 rounded-2xl shadow">
+
+            <h2 class="text-2xl font-bold mb-6">
+                Order Summary 🧾
+            </h2>
+
+            <div class="space-y-5">
+
+                {% for item in cart_items %}
+
+                <div class="flex justify-between border-b pb-4">
+
+                    <div>
+
+                        <h3 class="font-bold">
+                            {{ item.product.name }}
+                        </h3>
+
+                        <p class="text-gray-500">
+                            Qty: {{ item.quantity }}
+                        </p>
+
+                    </div>
+
+                    <p class="font-bold text-green-600">
+                        ₹{{ item.subtotal }}
+                    </p>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <!-- Total -->
+
+            <div class="mt-8 flex justify-between items-center">
+
+                <h2 class="text-3xl font-bold">
+                    Total
+                </h2>
+
+                <h2 class="text-3xl font-bold text-green-600">
+                    ₹{{ total }}
+                </h2>
+
+            </div>
+
+            <!-- Final Button -->
+
+            <button
+                class="w-full mt-8 bg-green-600 hover:bg-green-700 text-white py-4 rounded-2xl text-xl font-bold"
+            >
+                Pay With Razorpay ⚡
+            </button>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
